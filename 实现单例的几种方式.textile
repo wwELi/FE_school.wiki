@@ -1,0 +1,50 @@
+
+
+class Person{
+	constructor() {
+       if(Person.myInstance && new.target === Person) {
+       	throw new Error('can not use new get instance');
+       }
+	}
+
+	static getInstance() {
+		Person.myInstance = Person.myInstance || new Person();
+		return Person.myInstance;
+	}
+}
+Person.myInstance = null;
+
+const p1 = Person.getInstance();
+p1.name = 'Eli';
+console.log(p1.name);
+const p2 = Person.getInstance();
+console.log(p2.name)
+const p3 = new Person();
+
+-----------------------------------------------------------
+
+function Dog(){
+}
+Dog.getInstance = (()=>{
+	let dog = null;
+	return () => {
+		if(!dog){
+           dog = new Dog();
+		}
+		return dog;
+	};
+})()
+
+const d1 = Dog.getInstance();
+const d2 = Dog.getInstance();
+console.log(d2 === d1);
+
+-----------------------------------------------------------
+
+function createEle(txt){
+    div = document.createElement('div');
+    return div;
+}
+
+const singPattern = ((ins = null) => (fn)=> ins ? ins : ins = fn())();
+

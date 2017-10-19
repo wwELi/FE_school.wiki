@@ -1,0 +1,84 @@
+function target(){
+	return {
+		sayHi(){
+			console.log('say ...')
+		}
+	}
+}
+
+------------------------------------
+const f1 = (p) => {
+	const temp = p.sayHi;
+	p.sayHi = function(){
+		console.log('before...');
+		temp(...arguments);
+		console.log('after...');
+	}
+	return p;
+}
+target().sayHi();
+const o = f1(target());
+o.sayHi();
+------------------------------------
+
+const f2 = (p) => {
+	const temp = Object.create(p);
+	temp.sayHi = function(){
+		console.log('before...');
+		temp(...arguments);
+		console.log('after...');
+	}
+	return temp;
+------------------------------------
+
+function factory(){
+	const handlerA = new Set();
+	return {
+		add(fn){
+			handlerA.add(fn);
+		}
+		say(val){
+			val = [...handlerA].reduce((p, f) => f(p), val);
+			console.log('wang wang ...', val);
+		}
+	}
+}
+
+------------------------------------
+
+function App(val){
+	const cache = [];
+	let i = 0;
+	const next = () => {
+		if(i < cache.length) {
+				const task = cache[i++];
+				task(val, next);
+			} 
+	}
+	return {
+		use(fn) {
+			cache.push(fn);
+		},
+		next
+
+	}
+}
+
+const obj = {};
+const app = App(obj);
+app.use((val, next) => {
+	val.name = 'haha';
+	next();
+})
+app.use((val, next) => {
+	val.age = 23;
+	next();
+})
+app.use((val, next) => {
+	val.say = () => console.log('wa wa ...');
+	next();
+})
+app.next();
+
+console.log(obj);
+

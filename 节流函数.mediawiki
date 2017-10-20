@@ -1,0 +1,16 @@
+
+function Throttle(fn = () => {}, time = 2 * 1000){
+    
+    let lastTime = new Date().getTime();
+    
+    return (...params) => {
+    	const now = new Date().getTime();
+    	if((now - lastTime) > time) {
+    		lastTime = now;
+            fn(...params);
+    	}
+    }
+}
+
+
+window.onresize = Throttle(() => console.log('lalala...'))

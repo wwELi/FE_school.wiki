@@ -49,6 +49,10 @@ class Promise{
 	}
 }
 
+
+-----------------------------------------------
+// 实例测试
+
 const p = new Promise( resolve => {
 
 	setTimeout(() => resolve('hello'), 1000);
